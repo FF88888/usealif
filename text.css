@@ -1,0 +1,25 @@
+/* Help, privacy and imprint of the game: large type, one column, dark or light as the device likes it. */
+@font-face { font-family: Bricolage; src: url("/schrift/bricolage.woff2") format("woff2"); font-weight: 500 800; font-stretch: 75% 100%; font-display: swap; }
+
+:root { color-scheme: dark light; --back: #060d26; --ink: #fbf1da; --head: #ffc94a; --link: #ffd75e; }
+@media (prefers-color-scheme: light) { :root { --back: #fdf6e6; --ink: #0b1430; --head: #0b1430; --link: #5c3b00; } }
+
+* { box-sizing: border-box; }
+html { background: var(--back); color: var(--ink); font: 500 1.375rem/1.6 Bricolage, system-ui, sans-serif; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; }
+.band { --moon: min(17rem, 52vw); background: #060d26 url("/bilder/mond.webp?27f9a9d3") right calc(var(--moon) * -.48) top calc(var(--moon) * -.3) / var(--moon) no-repeat; color: #fbf1da; padding: calc(1.5rem + env(safe-area-inset-top)) max(1.25rem, calc(50vw - 20rem)) 1.5rem; }
+.home { display: inline-block; }
+.home img { display: block; width: 13rem; max-width: 60vw; height: auto; }
+nav { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 3rem; }
+nav a { padding: .5rem 1rem; border: 2px solid #fbf1da; border-radius: 1rem; background: #060d26; color: #fbf1da; text-decoration: none; }
+nav a[aria-current] { background: #ffc94a; border-color: #ffc94a; color: #0b1430; font-weight: 700; }
+main { max-width: 42.5rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
+a { color: var(--link); text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:focus-visible { outline: 4px solid var(--link); outline-offset: 4px; }
+.band a:focus-visible { outline-color: #fff; }
+h1, h2 { font-weight: 800; font-stretch: 85%; text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: 2.75rem; line-height: 1.1; margin: 2.75rem 0 1rem; }
+h2 { font-size: 1.75rem; line-height: 1.2; margin: 2.5rem 0 .375rem; color: var(--head); }
+p { margin: .25rem 0 1rem; }
+.big { font-size: 1.5rem; font-weight: 700; }
+section { border-top: 3px solid var(--ink); margin-top: 4rem; }
