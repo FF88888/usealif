@@ -30,18 +30,45 @@ h3 { font-size: clamp(1.75rem, 1.25rem + 5vw, 5.25rem); hyphens: manual; }
 a { color: var(--cream); }
 a:focus-visible { outline: 4px solid var(--cheese); outline-offset: 4px; border-radius: .25rem; }
 
-.top { position: absolute; z-index: 2; top: env(safe-area-inset-top); right: 0; padding: .5rem calc(var(--edge) - .75rem); }
+.top { position: absolute; z-index: 2; top: env(safe-area-inset-top); right: 0; padding: .5rem calc(var(--edge) - .5rem); }
+.top nav { display: flex; justify-content: flex-end; }
 .top a, footer nav a { display: inline-block; padding: .625rem .75rem; min-height: 3rem; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+.top a { padding: .625rem .5rem; white-space: nowrap; }
 
 /* First screen */
 .hero { padding: 4.25rem 0 0; overflow: clip; }
 .hero h1 { width: min(86vw, 34rem); }
 .hero .say { padding: 0 var(--edge); }
 .hero .say .big { margin-top: 1.25rem; max-width: 24em; }
+/* What kind of game it is, as part of the heading */
+.kind { display: block; margin-top: .75rem; font-weight: 800; font-stretch: 85%; font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem); line-height: 1.12; text-wrap: balance; }
+.small { margin-top: 1rem; max-width: 26em; }
+.fest { white-space: nowrap; }
 .soon { margin-top: .75rem; text-wrap: balance; color: var(--cheese); font-weight: 800; font-stretch: 88%; font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem); line-height: 1.2; }
 .button { display: inline-block; padding: .75rem 1.5rem; border-radius: 1rem; background: var(--cheese); color: #14100a; text-decoration: none; }
 .art img { width: 100%; }
 .hero .art { margin-top: .5rem; -webkit-mask: linear-gradient(transparent, #000 5%, #000 78%, transparent); mask: linear-gradient(transparent, #000 5%, #000 78%, transparent); }
+
+/* Words, pictures and questions between the first screen and the last */
+.part { padding: 14vh var(--edge) 0; }
+.part > p { margin-top: 1.25rem; max-width: 34em; }
+.part > p.big { margin-top: 1.5rem; max-width: 30em; text-wrap: pretty; }
+.part h3 { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.375rem); line-height: 1.12; color: var(--cheese); }
+.part h3 + p { margin-top: .5rem; }
+.part a { text-underline-offset: .25em; text-decoration-thickness: 2px; }
+.part p.more { margin-top: 3rem; }
+.more a { display: inline-block; padding: .625rem 0; }
+.part img { border-radius: 1.25rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.75rem 3.5rem; margin-top: 2.75rem; }
+.tiles > div { max-width: 32em; }
+.way { display: grid; gap: 1.5rem; margin-top: 3rem; }
+.way p { max-width: 32em; }
+.skins { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(44%, 14rem), 1fr)); gap: 2rem 1.25rem; }
+.part .skins h3 { margin-top: .75rem; font-size: clamp(1rem, 6.4vw, 2.125rem); }
+/* A row of pictures to push sideways, by finger, wheel or arrow keys */
+.row { display: flex; gap: 1rem; margin: 2.5rem calc(var(--edge) * -1) 0; padding: .5rem var(--edge) 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--edge); -webkit-overflow-scrolling: touch; }
+.row:focus-visible { outline: 4px solid var(--cheese); outline-offset: -4px; }
+.row picture { flex: none; width: min(68vw, 18rem); scroll-snap-align: start; }
 
 .goal { padding: 14vh var(--edge) 20vh; text-align: center; }
 .goal .big { margin-top: 1rem; }
@@ -88,7 +115,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 	.scene picture, .scene::before, .scene::after { -webkit-mask: linear-gradient(90deg, transparent, #000 22%); mask: linear-gradient(90deg, transparent, #000 22%); }
 	.words { right: auto; width: calc(100vw - var(--wide) + 6vw); bottom: 34vh; padding-right: 0; }
 	.words::before { content: none; }
-	.fact { font-size: clamp(1.25rem, .9rem + .8vw, 1.625rem); }
+	.way { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 3.5rem; align-items: center; margin-top: 4rem; }
+	.way h3 { font-size: clamp(2.25rem, 3.4vw, 3.5rem); }
+	.way p { margin-top: 1rem; }
+	.part h2 { max-width: 16em; }
+	.fact, .part > p:not(.big), .tiles p, .way p, .small { font-size: clamp(1.25rem, .9rem + .8vw, 1.625rem); }
 	h3 { font-size: clamp(1.75rem, 5.6vw, 5.25rem); }
 }
 
@@ -135,6 +166,27 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 @keyframes up { to { transform: translateY(-100%); } }
 @keyframes come { from { opacity: 0; } }
 @keyframes go { to { opacity: 0; } }
+
+/* Type at 200 % on a phone: the page is then only half as wide as the phone. Headings that still fit, narrow edges, long words divided with a hyphen, the menu above the title and not on it. */
+@media (max-width: 19.9em) {
+	:root { --edge: max(.75rem, env(safe-area-inset-left), env(safe-area-inset-right)); }
+	body, h3 { -webkit-hyphens: auto; hyphens: auto; }
+	body { overflow-wrap: break-word; }
+	h2 { font-size: min(2.75rem, 14.5vw); }
+	h3, .part h3, .part .skins h3 { font-size: min(1.75rem, 12.5vw); }
+	.kind { font-size: min(1.75rem, 12.5vw); }
+	.big, .line { font-size: min(1.5rem, 12.5vw); }
+	.soon { font-size: min(1.625rem, 12.5vw); }
+	.button { padding: .75rem 1rem; }
+	.top { position: static; }
+	.top nav { flex-wrap: wrap; justify-content: flex-start; }
+	.hero { padding-top: 0; }
+	.hero h1 { width: 100%; }
+	.skins { grid-template-columns: 1fr; }
+	footer nav a { padding: .625rem .5rem; }
+	footer { padding-left: calc(var(--edge) - .5rem); padding-right: calc(var(--edge) - .5rem); }
+	.quiet { padding-left: .5rem; padding-right: .5rem; }
+}
 
 /* From here on made by werkzeug/bauen.py */
 #kanal{--moon:translate(calc((-50% + var(--p) * 0.0161)), calc(-50% + var(--p) * 0.3000)) scale(0.2444);--i:1}
