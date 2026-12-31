@@ -1,0 +1,19 @@
+/* Help, privacy and imprint of ASMR Tower: large type, one column, strong contrast, dark or light as the device likes it. Nothing from elsewhere. */
+:root { color-scheme: dark light; --back: #1c0e17; --ink: #fff6df; --head: #ffcf3f; --link: #ffdf80; }
+@media (prefers-color-scheme: light) { :root { --back: #fffaf0; --ink: #1c0e17; --head: #1c0e17; --link: #5c3200; } }
+
+* { box-sizing: border-box; }
+html { background: var(--back); color: var(--ink); font: 500 1.5rem/1.6 system-ui, -apple-system, sans-serif; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 42rem; padding: calc(1.5rem + env(safe-area-inset-top)) 1.25rem 5rem; overflow-wrap: break-word; }
+.name { font-size: 2.25rem; line-height: 1.1; font-weight: 800; margin: 0 0 1.25rem; color: var(--head); }
+nav { display: flex; flex-wrap: wrap; gap: .75rem; }
+nav a { padding: .625rem 1.125rem; border: 3px solid var(--ink); border-radius: 1rem; color: var(--ink); text-decoration: none; font-weight: 700; }
+nav a[aria-current] { background: var(--head); border-color: var(--head); color: var(--back); }
+a { color: var(--link); text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:focus-visible { outline: 4px solid var(--link); outline-offset: 4px; }
+h1, h2 { font-weight: 800; text-wrap: balance; color: var(--head); }
+h1 { font-size: min(3rem, 13vw); line-height: 1.1; margin: 3rem 0 1rem; }
+h2 { font-size: min(1.875rem, 9vw); line-height: 1.2; margin: 2.5rem 0 .375rem; }
+p { margin: .25rem 0 1rem; }
+.big { font-size: max(1rem, min(1.625rem, 6vw)); font-weight: 800; }
+section { border-top: 4px solid var(--ink); margin-top: 4rem; }
